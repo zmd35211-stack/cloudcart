@@ -49,3 +49,11 @@ def test_invalid_order(client):
     )
 
     assert response.status_code == 422
+
+def test_search_products(client):
+    response = client.get(
+        "/api/v1/products/search?name=phone"
+    )
+
+    assert response.status_code == 200
+    assert len(response.json()) >= 1

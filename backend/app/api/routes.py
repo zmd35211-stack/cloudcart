@@ -77,3 +77,15 @@ def get_order(order_id: int, db: Session = Depends(get_db)):
         )
 
     return order
+
+# Search products by name
+@router.get("/products/search", response_model=list[ProductResponse])
+def search_products(
+    name: str,
+    db: Session = Depends(get_db)
+):
+    products = db.query(Product).filter(
+        Product.name.ilike(f"%{name}%")
+    ).all()
+
+    return products
