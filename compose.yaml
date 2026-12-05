@@ -1,0 +1,31 @@
+﻿services:
+  cloudcart-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cloudcart-container
+    ports:
+      - "8000:8000"
+    volumes:
+      - cloudcart_data:/data
+    env_file:
+      - .env
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+
+  jenkins:
+    build:
+      context: ./jenkins
+      dockerfile: Dockerfile
+    container_name: cloudcart-jenkins
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    restart: unless-stopped
+
+volumes:
+  cloudcart_data:
+  jenkins_home:
