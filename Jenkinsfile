@@ -13,7 +13,6 @@ pipeline {
                 sh '''
                     python3 --version
                     python3 -m venv .venv
-                    .venv/bin/python -m pip install --upgrade pip
                     .venv/bin/pip install -r backend/requirements.txt
                 '''
             }
@@ -26,14 +25,28 @@ pipeline {
                 '''
             }
         }
+
+        stage('Build Docker Image') {
+            steps {
+                sh 'docker build -t cloudcart-api:latest ./backend'
+            }
+        }
+
+        stage('Deploy CloudCart') {
+            steps {
+                sh '''
+                    docker compose up -d --no-deps cloudcart-api
+                '''
+            }
+        }
     }
 
     post {
         success {
-            echo 'CloudCart CI pipeline passed!'
+            echo 'CloudCart CI/CD deployment successful!'
         }
         failure {
-            echo 'CloudCart CI pipeline failed. Check the logs.'
+            echo 'CloudCart CI/CD pipeline failed.'
         }
     }
 }
